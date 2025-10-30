@@ -1,4 +1,4 @@
-using System.Text;
+using TongsuoCryptoNative = TongsuoCrypto.Native.TongsuoCryptoNative;
 
 namespace TongsuoCrypto.Core;
 
@@ -125,7 +125,8 @@ public class Version
     /// <returns>Version string</returns>
     public static string GetVersionString(VersionFormatType formatType = VersionFormatType.TongsuoVersion)
     {
-        IntPtr versionPtr = TongsuoCryptoNative.OpenSSL_version((int)formatType);
+        var versionPtr = TongsuoCryptoNative.OpenSSL_version((int)formatType);
+
         return Marshal.PtrToStringAnsi(versionPtr) ?? "Unknown Version";
     }
 
