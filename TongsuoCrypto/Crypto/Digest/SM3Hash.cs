@@ -39,15 +39,17 @@ namespace TongsuoCrypto.Core
         /// <param name="ibStart">字节数组中的偏移量，从该位置开始使用数据</param>
         /// <param name="cbSize">字节数组中用作数据的字节数</param>
         protected override void HashCore(byte[] array, int ibStart, int cbSize)
-        {
-            _ctx.Update(array.AsSpan().Slice(ibStart, cbSize));
-        }
+            => _ctx.Update(array.AsSpan().Slice(ibStart, cbSize));
+
+        protected override void HashCore(ReadOnlySpan<byte> source)
+            => _ctx.Update(source);
 
         /// <summary>
         /// 在加密流对象处理完最后的数据后完成哈希计算
         /// </summary>
         /// <returns>计算所得的哈希代码</returns>
-        protected override byte[] HashFinal() => _ctx.DoFinal();
+        protected override byte[] HashFinal() 
+            => _ctx.DoFinal();
 
         /// <summary>
         /// 计算指定字节数组的SM3哈希值
