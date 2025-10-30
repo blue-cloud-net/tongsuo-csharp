@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.InteropServices;
 
 namespace TongsuoCrypto.Library.Native
 {
@@ -17,7 +16,7 @@ namespace TongsuoCrypto.Library.Native
 #elif MACOS
         private const string LibraryName = "libssl.dylib";  
 #else
-        private const string LibraryName = "/opt/tongsuo/lib64/libssl.so";
+        private const string LibraryName = "/opt/tongsuo/lib64/libssl.so.3";
 #endif
     }
 }
