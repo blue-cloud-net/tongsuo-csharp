@@ -1,4 +1,4 @@
-namespace TongsuoCrypto.Crypto.Digest;
+namespace TongsuoCrypto.Core.Crypto;
 
 public class MessageDigestContext : BaseWapper
 {
@@ -7,9 +7,15 @@ public class MessageDigestContext : BaseWapper
     public MessageDigestContext(MessageDigest md)
         : base(TongsuoCryptoNative.EVP_MD_CTX_new(), true)
     {
-        TongsuoCryptoNative.EVP_MD_CTX_reset(this.Handle);
         _md = md;
+        // TongsuoCryptoNative.EVP_MD_CTX_reset(this.Handle);
     }
+
+    /// <summary>
+    /// Gets the message digest used by this context
+    /// </summary>
+    public MessageDigest MessageDigest => _md;
+
     /// <summary>
     /// Calls EVP_DigestInit_ex()
     /// </summary>
@@ -46,7 +52,7 @@ public class MessageDigestContext : BaseWapper
     {
         var digest = new byte[_md.Size];
         var len = (uint)digest.Length;
-        
+
         var code = TongsuoCryptoNative.EVP_DigestFinal_ex(this.Handle, digest, ref len);
         if (code <= 0)
         {
@@ -60,6 +66,15 @@ public class MessageDigestContext : BaseWapper
         }
 
         return digest;
+    }
+    
+    public void Reset()
+    {
+        var code = TongsuoCryptoNative.EVP_MD_CTX_reset(this.Handle);
+        if (code <= 0)
+        {
+            throw new OpenSSLCryptoException("EVP_MD_CTX_reset failed.", code);
+        }
     }
     
     protected override void OnDispose()

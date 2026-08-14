@@ -1,9 +1,12 @@
 using System;
+using System.Security.Cryptography;
 using System.Text;
 using NUnit.Framework;
+using Org.BouncyCastle.Crypto.Digests;
 using TongsuoCrypto.Core;
+using TongsuoCrypto.Crypto.Digest;
 
-namespace TongsuoCrypto.Tests
+namespace TongsuoCrypto.Tests.Crypto.Digest
 {
     /// <summary>
     /// SM3哈希算法单元测试
@@ -330,6 +333,29 @@ namespace TongsuoCrypto.Tests
             // Act & Assert
             Assert.Throws<ArgumentException>(() => SM3Hash.HashData(data, 0, -1));
             Assert.Throws<ArgumentException>(() => SM3Hash.HashData(data, 0, 10));
+        }
+
+        /// <summary>
+        /// 与 BouncyCastle SM3 实现交叉验证：随机数据结果逐字节一致。
+        /// </summary>
+        [Test]
+        public void ComputeHash_CrossValidate_BouncyCastle_RandomData()
+        {
+            // Arrange
+            byte[] data = RandomNumberGenerator.GetBytes(512);
+
+            // Act — TongsuoCrypto
+            byte[] actual = SM3Hash.HashData(data);
+
+            // Act — BouncyCastle
+            var bcDigest = new SM3Digest();
+            bcDigest.BlockUpdate(data, 0, data.Length);
+            byte[] expected = new byte[32];
+            bcDigest.DoFinal(expected, 0);
+
+            // Assert
+            Assert.That(actual, Is.EqualTo(expected),
+                $"SM3 与 BouncyCastle 结果不一致。\n  Tongsuo：{Convert.ToHexString(actual)}\nBouncyCastle：{Convert.ToHexString(expected)}");
         }
 
         /// <summary>

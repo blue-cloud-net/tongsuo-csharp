@@ -1,8 +1,7 @@
-using System;
 using System.Security.Cryptography;
-using TongsuoCrypto.Crypto.Digest;
+using TongsuoCrypto.Core.Crypto;
 
-namespace TongsuoCrypto.Core
+namespace TongsuoCrypto.Crypto.Digest
 {
     /// <summary>
     /// SM3哈希算法实现
