@@ -164,4 +164,6 @@ Native 层（P/Invoke 绑定）
 
 ## 许可证
 
-MIT License
+本项目基于 [Apache License 2.0](LICENSE) 开源，详见 [LICENSE](LICENSE) 文件。
+
+底层通过 P/Invoke 调用铜锁 (Tongsuo) 原生库，其本身同样采用 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) 许可。
