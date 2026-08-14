@@ -1,68 +1,41 @@
-# TongsuoCrypto - 铜锁加密算法C#库
+# TongsuoCrypto
 
-## 📖 项目概述
+基于 [铜锁 (Tongsuo)](https://www.tongsuo.net/) 的 .NET 国密算法封装库，通过 P/Invoke 直接调用铜锁原生库，为 .NET 开发者提供符合 BCL 规范的国密算法接口。
 
-TongsuoCrypto 是一个基于 [铜锁(Tongsuo)](https://www.tongsuo.net/) 加密算法库的 C# 封装项目，为 .NET 开发者提供了简单易用的国产密码算法和国际标准密码算法接口。
+## 特性
 
-### 主要特性
+| 功能 | 状态 |
+|------|------|
+| SM3 哈希算法 | ✅ 已实现 |
+| SM4 对称加密（ECB / CBC / CTR） | ✅ 已实现 |
+| SM4-GCM 认证加密（AEAD） | ✅ 已实现 |
+| AES 高层 API（ECB / CBC / CTR，128 / 256） | ✅ 已实现 |
+| SM2 加密 / 解密 / 签名 / 验签 | ✅ 已实现 |
+| EC（P256 / P384）与 RSA 密钥 | ✅ 已实现 |
+| X.509 证书 / CSR / CRL 管理 | ✅ 已实现 |
+| TLS / NTLS（国密 TLS） | ✅ 已实现 |
+| 铜锁版本查询 | ✅ 已实现 |
+| SM4-OFB / CFB 模式 | 📋 规划中 |
+| AES-GCM 高层 API | 📋 规划中 |
+| 更多哈希算法（SHA 系列 / MD5） | 📋 规划中 |
+| HMAC 消息认证码 | 📋 规划中 |
+| 随机数生成（RNG） | 📋 规划中 |
+| 编码工具（Base64 / Hex） | 📋 规划中 |
+| Ed25519 / X25519 | 📋 规划中 |
+| 数字信封 / CMS | 📋 规划中 |
 
-- ✅ **国密算法支持**：完整支持 SM2、SM3、SM4 等国产密码算法
-- ✅ **国际标准算法**：支持 RSA、AES、ECC、SHA 等传统加密算法
-- ✅ **SSL/TLS 支持**：提供完整的 SSL/TLS 通信能力
-- ✅ **证书管理**：支持 X.509 证书、CSR、CRL 的创建和管理
-- ✅ **跨平台**：支持 Linux、Windows、macOS
-- ✅ **高性能**：基于 P/Invoke 直接调用本地库，性能优异
-- ✅ **易于使用**：提供高层封装 API，简化开发难度
-
-## 🏗️ 项目结构
-
-```
-openssl-csharp/
-├── TongsuoCrypto/                   # 核心库项目
-│   ├── Native/                      # P/Invoke 本地调用接口层
-│   │   ├── TongsuoCryptoNative.cs   # 主入口文件（常量定义）
-│   │   ├── TongsuoCryptoNative.*.cs # 加密算法接口（libcrypto.so）
-│   │   │   ├── ASN1.cs              # ASN.1 编解码
-│   │   │   ├── Base.cs              # 基础函数（初始化、版本等）
-│   │   │   ├── BigNum.cs            # 大数运算
-│   │   │   ├── Cipher.cs            # 对称加密算法
-│   │       └── ...                  # 其他 加密 相关接口
-│   │   └── TongsuoSSLNative.*.cs    # SSL/TLS 接口（libssl.so）
-│   │       ├── BIO.cs               # BIO 抽象 I/O
-│   │       ├── Context.cs           # SSL 上下文
-│   │       ├── Session.cs           # SSL 会话
-│   │       └── ...                  # 其他 SSL 相关接口
-│   ├── lib/                         # 本地库文件
-│   │   ├── libcrypto.so            # Tongsuo 加密算法库
-│   │   └── libssl.so               # Tongsuo SSL/TLS 库
-│   └── TongsuoCrypto.csproj        # 项目文件
-├── TongsuoCrypto.Demo/              # 演示控制台程序
-│   ├── Program.cs                   # 主演示程序
-│   └── TongsuoCrypto.Demo.csproj   # 项目文件
-├── TongsuoCrypto.Tests/             # 单元测试项目
-│   └── TongsuoCrypto.Tests.csproj  # 测试项目文件
-├── openssl-csharp.sln               # 解决方案文件
-└── README.md                        # 本文档
-```
-
-## 🚀 快速开始
-
-### 环境要求
+## 环境要求
 
 - .NET 9.0 SDK 或更高版本
-- 铜锁(Tongsuo) 8.4.0 或更高版本
-- 支持的操作系统：Linux、Windows、macOS
+- 铜锁 (Tongsuo) 8.4.0 或更高版本，安装路径 `/opt/tongsuo`
+- Linux（当前主要支持平台）
 
 ### 安装铜锁
 
-#### Linux (推荐安装到 /opt/tongsuo)
-
 ```bash
-# 下载铜锁源代码
 git clone https://github.com/Tongsuo-Project/Tongsuo.git
 cd Tongsuo
 
-# 编译安装
 ./config --prefix=/opt/tongsuo enable-ntls
 make -j$(nproc)
 sudo make install
@@ -72,34 +45,115 @@ echo "/opt/tongsuo/lib64" | sudo tee /etc/ld.so.conf.d/tongsuo.conf
 sudo ldconfig
 ```
 
-## 🤝 贡献指南
+## 快速开始
 
-欢迎提交 Issue 和 Pull Request！
+### 构建
 
-1. Fork 本仓库
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 提交 Pull Request
+```bash
+git clone <本仓库地址>
+cd openssl-csharp
+dotnet build
+```
 
-## 📄 许可证
+### SM3 哈希
 
-本项目采用 MIT 许可证。详见 [LICENSE](LICENSE) 文件。
+```csharp
+using TongsuoCrypto.Crypto.Digest;
 
-## 🔗 相关链接
+// 一次性计算
+byte[] data = Encoding.UTF8.GetBytes("hello world");
+byte[] hash = SM3Hash.HashData(data);
+Console.WriteLine(Convert.ToHexString(hash));
+
+// 流式计算
+using var sm3 = new SM3Hash();
+sm3.TransformBlock(data, 0, data.Length, null, 0);
+sm3.TransformFinalBlock(Array.Empty<byte>(), 0, 0);
+byte[] result = sm3.Hash!;
+```
+
+### SM4 对称加密
+
+```csharp
+using System.Security.Cryptography;
+using TongsuoCrypto.Crypto.Cipher;
+
+byte[] key = RandomNumberGenerator.GetBytes(16); // 128-bit
+byte[] iv  = RandomNumberGenerator.GetBytes(16);
+byte[] plaintext = Encoding.UTF8.GetBytes("Hello, SM4!");
+
+// 加密
+using var sm4 = new SM4Cipher();
+using var encryptor = sm4.CreateEncryptor(key, iv);
+using var msEncrypt = new MemoryStream();
+using (var cs = new CryptoStream(msEncrypt, encryptor, CryptoStreamMode.Write))
+    cs.Write(plaintext);
+byte[] ciphertext = msEncrypt.ToArray();
+
+// 解密
+using var decryptor = sm4.CreateDecryptor(key, iv);
+using var msDecrypt = new MemoryStream(ciphertext);
+using var csDecrypt = new CryptoStream(msDecrypt, decryptor, CryptoStreamMode.Read);
+using var result = new MemoryStream();
+csDecrypt.CopyTo(result);
+byte[] decrypted = result.ToArray();
+```
+
+## 项目结构
+
+```
+openssl-csharp/
+├── TongsuoCrypto/                          # 核心库
+│   ├── Native/                             # P/Invoke 绑定层
+│   │   ├── TongsuoCryptoNative.cs          # 库路径常量、基础函数
+│   │   ├── TongsuoCryptoNative.Cipher.cs   # EVP_CIPHER 系列绑定
+│   │   ├── TongsuoCryptoNative.MessageDigest.cs  # EVP_MD 系列绑定
+│   │   ├── TongsuoCryptoNative.Object.cs   # OBJ 系列绑定
+│   │   ├── TongsuoCryptoNative.Version.cs  # 版本函数绑定
+│   │   └── TongsuoSSLNative.cs             # SSL/TLS 接口（规划中）
+│   ├── Core/                               # 句柄包装层
+│   │   ├── BaseWapper.cs                   # 非托管句柄基类（IDisposable）
+│   │   └── Crypto/
+│   │       ├── Cipher.cs                   # EVP_CIPHER 包装（含静态预定义实例）
+│   │       ├── CipherContext.cs            # EVP_CIPHER_CTX 包装
+│   │       ├── MessageDigest.cs            # EVP_MD 包装（含静态预定义实例）
+│   │       └── MessageDigestContext.cs     # EVP_MD_CTX 包装
+│   ├── Crypto/                             # 高层 API 层
+│   │   ├── Cipher/SM4Cipher.cs             # 继承 SymmetricAlgorithm
+│   │   └── Digest/SM3Hash.cs               # 继承 HashAlgorithm
+│   ├── Exceptions/
+│   │   └── OpenSSLCryptoException.cs       # 含 ErrorCode 的自定义异常
+│   └── lib/
+│       ├── libcrypto.so.3                  # 铜锁加密库
+│       └── libssl.so.3                     # 铜锁 SSL 库
+├── TongsuoCrypto.Demo/                     # 演示程序
+├── TongsuoCrypto.Tests/                    # 单元测试（NUnit）
+└── openssl-csharp.sln
+```
+
+## 架构说明
+
+本库采用三层架构：
+
+```
+Crypto 层（高层 API）
+    继承 BCL 抽象类（HashAlgorithm / SymmetricAlgorithm），对外暴露接口
+       ↓
+Core 层（句柄包装）
+    将 OpenSSL 非托管句柄（IntPtr）封装为托管对象，管理生命周期
+       ↓
+Native 层（P/Invoke 绑定）
+    使用 LibraryImport 直接映射 OpenSSL C 函数
+```
+
+## 相关链接
 
 - [铜锁官网](https://www.tongsuo.net/)
 - [铜锁 GitHub](https://github.com/Tongsuo-Project/Tongsuo)
-- [国密算法标准](http://www.gmbz.org.cn/)
-- [.NET 官方文档](https://docs.microsoft.com/dotnet/)
+- [项目路线图](docs/roadmap.md)
+- [架构说明](docs/architecture.md)
+- [开发规范](docs/development-guide.md)
 
-## 📮 联系方式
+## 许可证
 
-如有问题或建议，请通过以下方式联系：
-
-- 提交 Issue
-
-## 🙏 致谢
-
-- 感谢 [铜锁项目](https://github.com/Tongsuo-Project/Tongsuo) 提供优秀的密码学库
-- 感谢所有贡献者的支持
+MIT License
