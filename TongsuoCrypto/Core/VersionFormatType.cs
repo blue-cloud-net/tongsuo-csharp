@@ -58,7 +58,7 @@ namespace TongsuoCrypto.Core
         /// <summary>
         /// Tongsuo版本信息
         /// </summary>
-        TongsuoVersion = 10,
+        TongsuoVersion = 11,
 
         /// <summary>
         /// QUIC信息 (如果启用)
