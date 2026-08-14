@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Security.Cryptography;
 using TongsuoCrypto.Core.Crypto;
 
@@ -23,6 +24,7 @@ namespace TongsuoCrypto.Crypto.Digest
         /// <summary>
         /// 初始化SM3哈希算法
         /// </summary>
+        [MemberNotNull(nameof(_ctx))]
         public override void Initialize()
         {
             this.HashSizeValue = MessageDigest.SM3.Size * 8;
