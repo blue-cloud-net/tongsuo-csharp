@@ -20,8 +20,15 @@ namespace TongsuoCrypto.Native
         #endregion
 
         #region 基础函数        
+        /// <summary>
+        /// 释放 OpenSSL 分配的内存（CRYPTO_free）。
+        /// OPENSSL_free 是 C 宏，不能直接 P/Invoke，实际调用底层 CRYPTO_free。
+        /// </summary>
         [LibraryImport(LibraryName)]
-        public static partial void OPENSSL_free(IntPtr p);
+        public static partial void CRYPTO_free(IntPtr ptr, IntPtr file, int line);
+
+        /// <summary>便捷包装，传入 IntPtr.Zero / 0 作为调试位置信息。</summary>
+        public static void OPENSSL_free(IntPtr ptr) => CRYPTO_free(ptr, IntPtr.Zero, 0);
         #endregion
 
     }
