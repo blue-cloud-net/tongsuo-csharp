@@ -2,7 +2,7 @@ using NUnit.Framework;
 using TongsuoCrypto.Core;
 using Version = TongsuoCrypto.Core.Version;
 
-namespace TongsuoCrypto.Tests
+namespace TongsuoCrypto.Tests.Core
 {
     /// <summary>
     /// Tongsuo版本信息单元测试
