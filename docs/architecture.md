@@ -45,30 +45,43 @@ Native 层（TongsuoCrypto/Native/）       ← LibraryImport P/Invoke 绑定
 
 ```
 TongsuoCrypto/
-├── Native/
-│   ├── TongsuoCryptoNative.cs                  # 库路径常量
-│   ├── TongsuoCryptoNative.Cipher.cs           # EVP_CIPHER 系列 P/Invoke
-│   ├── TongsuoCryptoNative.MessageDigest.cs    # EVP_MD 系列 P/Invoke
-│   ├── TongsuoCryptoNative.Object.cs           # OBJ 系列 P/Invoke
-│   ├── TongsuoCryptoNative.Version.cs          # 版本查询 P/Invoke
-│   └── TongsuoSSLNative.cs                     # SSL/TLS P/Invoke（单独 partial class）
-├── Core/
-│   ├── BaseWapper.cs                           # 非托管句柄基类
+├── Native/                                    # LibraryImport P/Invoke 绑定（partial class TongsuoCryptoNative）
+│   ├── TongsuoCryptoNative.cs                 # 库路径常量、基础函数
+│   ├── TongsuoCryptoNative.Cipher.cs          # EVP_CIPHER 系列
+│   ├── TongsuoCryptoNative.MessageDigest.cs   # EVP_MD 系列
+│   ├── TongsuoCryptoNative.EvpPkey.cs         # EVP_PKEY 系列
+│   ├── TongsuoCryptoNative.Bio.cs             # BIO 系列
+│   ├── TongsuoCryptoNative.Pem.cs             # PEM 系列
+│   ├── TongsuoCryptoNative.Object.cs          # OBJ 系列
+│   ├── TongsuoCryptoNative.Version.cs         # 版本查询
+│   ├── TongsuoCryptoNative.X509.cs            # X.509 系列
+│   └── TongsuoSSLNative.cs                    # SSL/TLS 绑定（partial class TongsuoSSLNative，含 Context/Ntls/Ssl 拆分）
+├── Core/                                      # 非托管句柄包装（继承 BaseWapper，管理生命周期）
+│   ├── BaseWapper.cs                          # 非托管句柄基类（IDisposable + IsOwner 所有权模型）
+│   ├── Version.cs、ObjectNameCollection.cs、ObjectNameType.cs …
 │   ├── Crypto/
-│   │   ├── MessageDigest.cs                    # EVP_MD 包装（含 SM3 静态实例）
-│   │   ├── MessageDigestContext.cs             # EVP_MD_CTX 包装
-│   │   ├── Cipher.cs                           # EVP_CIPHER 包装（含各算法静态实例）
-│   │   └── CipherContext.cs                    # EVP_CIPHER_CTX 包装
-│   └── ...                                     # 版本、对象名等其他包装
-├── Crypto/
-│   ├── Digest/
-│   │   └── SM3Hash.cs                          # SM3 高层 API（继承 HashAlgorithm）
-│   └── Cipher/
-│       ├── SM4Cipher.cs                        # SM4-ECB/CBC/CTR 高层 API
-│       ├── SM4GcmCipher.cs                     # SM4-GCM AEAD 高层 API
-│       └── AesCipher.cs                        # AES 高层 API
+│   │   ├── MessageDigest.cs / MessageDigestContext.cs   # EVP_MD 系列（含 SM3 等静态实例）
+│   │   ├── Cipher.cs / CipherContext.cs                 # EVP_CIPHER 系列（含各算法静态实例）
+│   │   ├── EvpPkey.cs / EvpPkeyContext.cs               # EVP_PKEY 系列
+│   │   └── Bio.cs、CipherMode.cs、CipherPaddingMode.cs
+│   ├── Ssl/
+│   │   └── SslContext.cs、SslConnection.cs
+│   └── X509/
+│       └── X509Cert.cs、X509Name.cs、X509Req.cs、X509Store.cs、X509Crl.cs
+├── Crypto/                                    # 高层 API（继承 BCL 抽象类）
+│   ├── Digest/SM3Hash.cs                      # SM3 哈希（继承 HashAlgorithm）
+│   ├── Cipher/
+│   │   ├── SM4Cipher.cs                       # SM4-ECB/CBC/CTR（继承 SymmetricAlgorithm）
+│   │   ├── SM4GcmCipher.cs                    # SM4-GCM AEAD（独立类）
+│   │   └── AesCipher.cs                       # AES 高层 API
+│   ├── Asymmetric/
+│   │   └── Sm2Key.cs、EcKey.cs、RsaKey.cs
+│   ├── Ssl/
+│   │   └── TlsClient.cs、TlsServer.cs、NtlsClient.cs、NtlsServer.cs、TlsStream.cs
+│   └── X509/
+│       └── Certificate.cs、CertificateRequest.cs、CertificateRevocationList.cs、X509NameBuilder.cs
 ├── Exceptions/
-│   └── OpenSSLCryptoException.cs               # 统一异常（携带 ERR_get_error 错误码）
+│   └── OpenSSLCryptoException.cs              # 统一异常（携带 ERR_get_error 错误码）
 └── Utils/
     └── StringUtils.cs
 ```
@@ -108,6 +121,8 @@ public sealed class SM3Hash : HashAlgorithm { ... }
 - GM/T 标准测试向量验证
 - BouncyCastle 交叉验证
 - 边界条件测试（空输入、流式计算）
+
+各类算法的完整测试用例清单与 CLI 对比规范见 [testing-guide.md](testing-guide.md)。
 
 ---
 

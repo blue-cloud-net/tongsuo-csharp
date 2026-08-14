@@ -108,27 +108,34 @@ openssl-csharp/
 │   │   ├── TongsuoCryptoNative.cs          # 库路径常量、基础函数
 │   │   ├── TongsuoCryptoNative.Cipher.cs   # EVP_CIPHER 系列绑定
 │   │   ├── TongsuoCryptoNative.MessageDigest.cs  # EVP_MD 系列绑定
+│   │   ├── TongsuoCryptoNative.EvpPkey.cs  # EVP_PKEY 系列绑定
+│   │   ├── TongsuoCryptoNative.X509.cs     # X.509 系列绑定
+│   │   ├── TongsuoCryptoNative.Pem.cs      # PEM 系列绑定
+│   │   ├── TongsuoCryptoNative.Bio.cs      # BIO 系列绑定
 │   │   ├── TongsuoCryptoNative.Object.cs   # OBJ 系列绑定
 │   │   ├── TongsuoCryptoNative.Version.cs  # 版本函数绑定
-│   │   └── TongsuoSSLNative.cs             # SSL/TLS 接口（规划中）
+│   │   └── TongsuoSSLNative.cs             # SSL/TLS 绑定
 │   ├── Core/                               # 句柄包装层
 │   │   ├── BaseWapper.cs                   # 非托管句柄基类（IDisposable）
 │   │   └── Crypto/
-│   │       ├── Cipher.cs                   # EVP_CIPHER 包装（含静态预定义实例）
-│   │       ├── CipherContext.cs            # EVP_CIPHER_CTX 包装
-│   │       ├── MessageDigest.cs            # EVP_MD 包装（含静态预定义实例）
-│   │       └── MessageDigestContext.cs     # EVP_MD_CTX 包装
+│   │       ├── Cipher.cs / CipherContext.cs           # EVP_CIPHER 包装（含静态预定义实例）
+│   │       ├── MessageDigest.cs / MessageDigestContext.cs # EVP_MD 包装（含静态预定义实例）
+│   │       ├── EvpPkey.cs / EvpPkeyContext.cs         # EVP_PKEY 包装
+│   │       └── Bio.cs                                  # BIO 包装
 │   ├── Crypto/                             # 高层 API 层
-│   │   ├── Cipher/SM4Cipher.cs             # 继承 SymmetricAlgorithm
-│   │   └── Digest/SM3Hash.cs               # 继承 HashAlgorithm
+│   │   ├── Digest/SM3Hash.cs               # 继承 HashAlgorithm
+│   │   ├── Cipher/                         # SM4Cipher / SM4GcmCipher / AesCipher
+│   │   ├── Asymmetric/                     # Sm2Key / EcKey / RsaKey
+│   │   ├── Ssl/                            # TlsClient / TlsServer / NtlsClient / NtlsServer
+│   │   └── X509/                           # Certificate / CertificateRequest / …
 │   ├── Exceptions/
 │   │   └── OpenSSLCryptoException.cs       # 含 ErrorCode 的自定义异常
 │   └── lib/
 │       ├── libcrypto.so.3                  # 铜锁加密库
 │       └── libssl.so.3                     # 铜锁 SSL 库
 ├── TongsuoCrypto.Demo/                     # 演示程序
-├── TongsuoCrypto.Tests/                    # 单元测试（NUnit）
-└── openssl-csharp.sln
+├── TongsuoCrypto.Tests/                    # 单元测试（NUnit，目录镜像库结构）
+└── tongsuo-csharp.slnx                     # 解决方案
 ```
 
 ## 架构说明
@@ -153,6 +160,7 @@ Native 层（P/Invoke 绑定）
 - [项目路线图](docs/roadmap.md)
 - [架构说明](docs/architecture.md)
 - [开发规范](docs/development-guide.md)
+- [测试规范](docs/testing-guide.md)
 
 ## 许可证
 

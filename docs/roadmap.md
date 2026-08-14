@@ -56,7 +56,7 @@
 
 ---
 
-### Phase 3 — SM2 非对称算法（已完成）
+### Phase 3 — SM2 非对称算法（核心已完成）
 
 **SM2 密钥管理**
 - [x] SM2 密钥对生成（基于 `EVP_PKEY`）
@@ -86,7 +86,7 @@
 
 ---
 
-### Phase 4 — TLS 与证书管理（已完成）
+### Phase 4 — TLS 与证书管理（核心已完成，发布待办）
 
 **NTLS（国密 TLS）**
 - [x] NTLS 客户端支持（双证书：加密证书 + 签名证书）
@@ -146,7 +146,9 @@
 
 ## 说明
 
-- ✅ Phase 1 / 3 / 4 已完成
-- 🚧 Phase 2 部分完成，持续推进
+- ✅ Phase 1 已完成
+- 🚧 Phase 2 开发中：SM4-CTR / SM4-GCM / AES 已完成，SM4-OFB / CFB / AES-GCM 规划中
+- ✅ Phase 3 核心已完成（SM2withSM3、SM2 ECDH 规划中）
+- ✅ Phase 4 核心已完成（NuGet 发布、CI/CD、API 文档待办）
 - 📋 Phase 5 为新增规划项（常用功能补齐），顺序可根据实际需求调整
 - 如需提出新功能需求，请提交 Issue

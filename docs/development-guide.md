@@ -204,6 +204,7 @@ public static readonly MessageDigest SM3 = new(TongsuoCryptoNative.EVP_sm3(), ta
 - 参考实现：**BouncyCastle**（用于哈希、对称加密交叉验证）
 - CLI 对比：**OpenSslCommandRunner**（封装铜锁 openssl 命令行，用于加密结果对比）
 - 覆盖工具：coverlet
+- 各类算法的完整测试用例清单与 CLI 对比规范见 [testing-guide.md](testing-guide.md)
 
 ### 必须覆盖的场景
 
@@ -216,12 +217,17 @@ public static readonly MessageDigest SM3 = new(TongsuoCryptoNative.EVP_sm3(), ta
 
 ### 测试文件组织
 
+测试目录**镜像库目录**，文件命名与对应类名一致：
+
 ```
 TongsuoCrypto.Tests/
-├── SM3HashTests.cs             # 对应 Crypto/Digest/SM3Hash.cs
-├── SM4CipherTests.cs           # 对应 Crypto/Cipher/SM4Cipher.cs
-├── SM4CipherTongsuoCliTests.cs # CLI 对比验证
-└── VersionTests.cs             # 对应 Core/Version.cs
+├── Core/VersionTests.cs                     # 对应 Core/Version.cs
+├── Core/Crypto/MessageDigestTests.cs        # 对应 Core/Crypto/MessageDigest.cs
+├── Crypto/Digest/SM3HashTests.cs            # 对应 Crypto/Digest/SM3Hash.cs
+├── Crypto/Digest/SM3HashTongsuoCliTests.cs  # CLI 对比验证
+├── Crypto/Cipher/SM4CipherTests.cs          # 对应 Crypto/Cipher/SM4Cipher.cs
+├── Crypto/Cipher/SM4CipherTongsuoCliTests.cs# CLI 对比验证
+└── Helpers/OpenSslCommandRunner.cs          # CLI 命令封装
 ```
 
 ### 测试向量来源
