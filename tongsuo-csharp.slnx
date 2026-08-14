@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="TongsuoCrypto.Demo/TongsuoCrypto.Demo.csproj" />
+  <Project Path="TongsuoCrypto.Tests/TongsuoCrypto.Tests.csproj" />
+  <Project Path="TongsuoCrypto/TongsuoCrypto.csproj" />
+</Solution>
